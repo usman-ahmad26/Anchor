@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+:root {
+  --ink: #0e1420;
+  --ink-2: #131a2b;
+  --panel: #161d2e;
+  --panel-border: #262f45;
+  --paper: #ede7d9;
+  --paper-dim: #b7b09e;
+  --brass: #c9a227;
+  --brass-dim: #8f7420;
+  --verified: #4fae84;
+  --verified-dim: #2c6b4d;
+  --alert: #c1543c;
+  --alert-dim: #7a3628;
+  --muted: #8a8372;
+  --muted-dim: #5c5748;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background-color: var(--ink);
+  color: var(--paper);
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(201, 162, 39, 0.08), transparent),
+    linear-gradient(180deg, var(--ink) 0%, var(--ink-2) 100%);
+  background-attachment: fixed;
+}
+
+.font-display {
+  font-family: 'Fraunces', ui-serif, Georgia, serif;
+  font-optical-sizing: auto;
+}
+
+.font-mono {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Visible keyboard focus, styled to match the palette rather than the browser default */
+:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
+
+textarea::placeholder {
+  color: var(--muted-dim);
+}
+
+/* Subtle paper-ledger texture on textareas via repeating gradient lines */
+.ledger-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 27px,
+    var(--panel-border) 28px
+  );
+  background-attachment: local;
+}
